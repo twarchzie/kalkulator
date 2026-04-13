@@ -1,0 +1,77 @@
+<!DOCTYPE html> <!-- ini buat nentuin tipe html -->
+<html lang="id"> <!-- pakai bahasa indonesia -->
+
+<head>
+    <meta charset="UTF-8"> <!-- biar bisa baca semua karakter -->
+    <title>Kalkulator</title> <!-- judul di tab browser -->
+
+    <!-- ini buat font biar lebih bagus -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <!-- ini nyambungin ke file css -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ini kotak utama kalkulator -->
+    <div class="calculator">
+
+        <!-- ini layar buat nampilin angka -->
+        <input type="text" id="display" disabled> <!-- disabled biar ga bisa diketik manual -->
+
+        <!-- ini tempat tombol-tombol -->
+        <div class="buttons">
+
+            <!-- tombol hapus semua -->
+            <button onclick="clearDisplay()">C</button>
+
+            <!-- tombol hapus satu angka -->
+            <button onclick="deleteLast()">⌫</button>
+
+            <!-- operator bagi -->
+            <button onclick="appendValue('/')">÷</button>
+
+            <!-- operator kali -->
+            <button onclick="appendValue('*')">×</button>
+
+            <!-- angka 7,8,9 -->
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+
+            <!-- operator kurang -->
+            <button onclick="appendValue('-')">−</button>
+
+            <!-- angka 4,5,6 -->
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+
+            <!-- operator tambah -->
+            <button onclick="appendValue('+')">+</button>
+
+            <!-- angka 1,2,3 -->
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+
+            <!-- tombol untuk hitung hasil -->
+            <button onclick="calculate()">=</button>
+
+            <!-- angka 0 (dibikin panjang) -->
+            <button onclick="appendValue('0')" class="zero">0</button>
+
+            <!-- titik -->
+            <button onclick="appendValue('.')">.</button>
+
+        </div>
+
+    </div>
+
+    <!-- ini buat nyambung ke javascript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,167 @@
+/* bagian body (tampilan utama halaman) */
+body {
+    display: flex;
+    /* pakai flexbox biar gampang ngatur posisi */
+    justify-content: center;
+    /* biar posisi ke tengah secara horizontal */
+    align-items: center;
+    /* biar posisi ke tengah secara vertikal */
+    height: 100vh;
+    /* tinggi full layar */
+    background: #e7ce9f;
+    /* warna background cream */
+    font-family: 'Poppins', sans-serif;
+    /* pakai font poppins biar lebih aesthetic */
+}
+
+/* bagian container kalkulator */
+.calculator {
+    background: #8b5e3c;
+    /* warna coklat */
+    padding: 50px;
+    /* jarak isi ke tepi */
+    border-radius: 80px;
+    /* biar sudutnya jadi lebih bulat */
+    width: 400px;
+    /* lebar kalkulator */
+
+    /* ini buat efek shadow biar kelihatan lebih hidup */
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.2),
+        /* shadow utama */
+        0 0 20px rgba(255, 223, 186, 0.4),
+        /* glow lembut */
+        inset 0 0 10px rgba(255, 255, 255, 0.1);
+    /* efek dalam */
+}
+
+/* bagian layar kalkulator */
+#display {
+    width: 100%;
+    /* lebar full */
+    height: 60px;
+    /* tinggi */
+    font-size: 50px;
+    /* ukuran angka */
+    margin-bottom: 40px;
+    /* jarak ke tombol */
+    border: none;
+    /* tanpa garis */
+    border-radius: 200px;
+    /* biar bentuknya oval */
+    padding: 10px;
+    /* jarak dalam */
+    text-align: right;
+    /* angka rata kanan */
+    background: #f8e2c4;
+    /* warna cream */
+    color: #5a3e2b;
+    /* warna teks coklat */
+}
+
+/* bagian tombol (pakai grid) */
+.buttons {
+    display: grid;
+    /* pakai grid biar rapi */
+    grid-template-columns: repeat(4, 1fr);
+    /* 4 kolom */
+    gap: 10px;
+    /* jarak antar tombol */
+}
+
+/* style umum tombol */
+button {
+    padding: 20px;
+    /* ukuran tombol */
+    font-size: 20px;
+    /* ukuran teks */
+    border: none;
+    /* tanpa border */
+    border-radius: 100px;
+    /* biar bulat */
+    background: #d2a679;
+    /* warna latte */
+    color: #3e2a1f;
+    /* warna teks */
+    cursor: pointer;
+    /* kursor jadi tangan */
+
+    /* animasi biar halus saat interaksi */
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.2s ease;
+}
+
+/* efek saat mouse diarahkan ke tombol */
+button:hover {
+    background: #c89b6d;
+    /* warna sedikit lebih gelap */
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    /* shadow ringan */
+}
+
+/* efek saat tombol diklik */
+button:active {
+    transform: scale(0.92);
+    /* tombol sedikit mengecil */
+    box-shadow:
+        inset 0 3px 6px rgba(0, 0, 0, 0.2),
+        /* efek ditekan */
+        0 0 8px rgba(255, 255, 255, 0.3);
+    /* glow kecil */
+}
+
+/* khusus tombol operator */
+button:nth-child(4n),
+/* setiap tombol ke-4 (operator) */
+button:nth-child(16) {
+    /* tombol "=" */
+    background: #5a3e2b;
+    /* warna lebih gelap */
+    color: white;
+    /* teks putih */
+}
+
+/* efek hover untuk operator */
+button:nth-child(4n):hover,
+/* setiap tombol ke-4 (operator) */
+button:nth-child(16):hover {
+    /* tombol "=" */
+    background: #3e2a1f;
+    /* lebih gelap lagi */
+}
+
+/* tombol angka 0 dibuat lebih panjang */
+.zero {
+    /* class khusus untuk tombol 0 */
+    grid-column: span 2;
+    /* buat 0 melebar ke 2 kolom */
+}
+
+/* animasi saat hasil muncul */
+@keyframes fadeResult {
+
+    /* nama animasi */
+    from {
+        /* awal animasi */
+        opacity: 0;
+        /* awalnya transparan */
+        transform: translateY(-10px);
+        /* agak naik */
+    }
+
+    to {
+        /* akhir animasi */
+        opacity: 1;
+        /* jadi terlihat */
+        transform: translateY(0);
+        /* balik ke posisi normal */
+    }
+}
+
+/* class untuk menjalankan animasi */
+.result-animation {
+    animation: fadeResult 0.3s ease;
+    /* durasi animasi */
+}
